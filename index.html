@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PokéRoll: Random Pokémon Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>PokéRoll: Random Pokémon Generator</h1>
+      <div class="legend">
+        <span><i class="dot" style="background: var(--include)"></i> 1st Click: Include</span>
+        <span><i class="dot" style="background: var(--exclude)"></i> 2nd Click: Exclude</span>
+        <span><i class="dot" style="background: var(--border)"></i> 3rd Click: Off</span>
+      </div>
+    </header>
+    <div class="top-bar">
+      <label>
+        Count:
+        <select id="countSelect">
+          <option value="1">1</option>
+          <option value="3">3</option>
+          <option value="6" selected>6</option>
+          <option value="12">12</option>
+          <option value="24">24</option>
+        </select>
+      </label>
+
+      <label>
+        Shiny Odds:
+        <select id="shinyModeSelect">
+          <option value="none" selected>No Shiny</option>
+          <option value="natural">Natural Odds (1/4096)</option>
+          <option value="only">Shiny Only</option>
+        </select>
+      </label>
+
+      <button id="generateBtn" class="btn-primary" disabled>Loading Pokédex...</button>
+      <button id="resetFiltersBtn" class="btn-secondary">Reset All Filters</button>
+    </div>
+
+    <div class="filters-panel" id="filtersPanel"></div>
+    <div class="advanced-panel" id="advancedPanel"></div>
+
+    <div id="status">Fetching Pokédex data from PokéAPI...</div>
+    <div id="results" class="grid"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
